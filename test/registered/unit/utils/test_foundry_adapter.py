@@ -114,7 +114,6 @@ def _hook_sa(**fields):
         cuda_graph_persistence_config=None,
         disable_cuda_graph=False,
         disable_decode_cuda_graph=False,
-        enable_unified_memory=False,
     )
     return SimpleNamespace(**{**defaults, **fields})
 
@@ -242,7 +241,6 @@ class TestFoundryAdapter(CustomTestCase):
             ("disable_cuda_graph", True),
             ("disable_decode_cuda_graph", True),
             ("cuda_graph_backend_decode", "disabled"),
-            ("enable_unified_memory", True),
         ):
             with self.subTest(rejected_at_resolution=field):
                 api = _fake_api()
