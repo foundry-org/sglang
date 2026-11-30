@@ -67,6 +67,7 @@ def _fake_api(
     ):
         setattr(api, name, record(name))
     api.capture_one = record("capture_one", ("graph", "out"))
+    api.capture_one_breakable = record("capture_one_breakable", ("graph", "out"))
     api.replay_saved_memory_pool_config = record(
         "replay_saved_memory_pool_config", "cfg"
     )
@@ -162,6 +163,7 @@ def _drive(adapter, body=lambda: None):
         captured = adapter.capture_one(
             shape_key="key", forward_fn=None, pool="pool", stream="stream"
         )
+        adapter.capture_one_breakable(shape_key="key", capture=None)
     adapter.log_init_summary()
     return replayed, captured
 
@@ -368,6 +370,9 @@ _ORDER = [
       for site in _CAPTURES),
     ("model_executor/runner_backend/full_cuda_graph_backend.py",
      "FullCudaGraphBackend.capture_one", "foundry.capture_one(", "forward_fn()"),
+    ("model_executor/runner_backend/breakable_cuda_graph_backend.py",
+     "BreakableCudaGraphBackend.capture_one", "foundry.capture_one_breakable(",
+     "warmup_out = None"),
     (*_SCHEDULER, "activate_foundry(server_args)", "publish("),
     (*_SCHEDULER, "Scheduler(server_args, port_args)",
      "get_foundry_adapter().log_init_summary()"),
