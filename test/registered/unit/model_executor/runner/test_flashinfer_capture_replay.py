@@ -271,7 +271,7 @@ class TestCaptureReplayLifecycle(_PublishedConfig):
         self.assertEqual((self.captures, self.profiled), (1, []))
 
 
-class TestCaptureReplayEligibility)(_PublishedConfig):
+class TestCaptureReplayEligibility(_PublishedConfig):
     """Only single-rank full-graph decode capture of a tuning target qualifies."""
 
     def setUp(self):
